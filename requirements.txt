@@ -1,0 +1,13 @@
+# Chocolate Business Analysis — Python Dependencies
+#
+# This project uses only the Python standard library.
+# No installation required beyond Python 3.7+.
+#
+# Standard library modules used:
+#   - os          (file path handling)
+#   - webbrowser  (auto-open report in browser)
+#   - pathlib     (Path object for output file)
+#
+# Chart rendering is handled client-side via Chart.js (loaded from CDN).
+# An internet connection is required when first viewing the report
+# in order to load Chart.js and Google Fonts from their CDNs.
