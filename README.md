@@ -1,6 +1,6 @@
 # 🍫 Chocolate Business Analysis
 
-> A self-contained business intelligence report built from retail data — covering store networks, product portfolios, and customer demographics across 6 countries.
+> A self-contained business intelligence report built from retail data covering store networks, product portfolios, and customer demographics across 6 countries.
 
 ![Report Preview](screenshot.png)
 
