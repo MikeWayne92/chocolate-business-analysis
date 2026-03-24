@@ -29,7 +29,7 @@ The script will:
 
 ## Overview
 
-This project produces a fully interactive, single-file HTML report from four CSV datasets. It requires no web server, no database, and no third-party Python packages — just run the script and the report opens in your browser.
+This project produces a fully interactive, single-file HTML report from five CSV datasets. It requires no web server, no database, and no third-party Python packages — just run the script and the report opens in your browser.
 
 The report covers five analytical areas:
 
@@ -61,10 +61,15 @@ chocolate-business-analysis/
 
 ---
 
-## Datasets
+## Data
+
+The data is sourced from the **[Chocolate Sales Dataset 2023–2024](https://www.kaggle.com/datasets/ssssws/chocolate-sales-dataset-2023-2024)** on Kaggle. The same retail fact/dimension CSVs are bundled here so the project stays self-contained.
+
+**Note:** `sales.csv` is about **68 MB** (~1M transaction rows). Cloning or pulling may take longer than usual; if you hit GitHub size limits in another workflow, consider [Git LFS](https://git-lfs.github.com/) or downloading the heavy file from [the dataset page](https://www.kaggle.com/datasets/ssssws/chocolate-sales-dataset-2023-2024) separately.
 
 | File | Rows | Description |
 |------|------|-------------|
+| `sales.csv` | ~1,000,000 | Line-level sales / transactions (largest file) |
 | `stores.csv` | 100 | Store ID, name, city, country, type |
 | `products.csv` | 200 | Product ID, name, brand, category, cocoa %, weight |
 | `customers.csv` | 50,000 | Customer ID, age, gender, loyalty status, join date |
