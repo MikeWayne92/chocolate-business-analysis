@@ -9,7 +9,7 @@ Output:
     chocolate_business_report.html  (opens in browser automatically)
 """
 
-import os
+import argparse
 import webbrowser
 from pathlib import Path
 
@@ -1155,14 +1155,35 @@ new Chart(C('heatmapChart'), {
 # Write & open
 # ---------------------------------------------------------------------------
 
-OUTPUT_FILE = Path('chocolate_business_report.html')
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Generate the self-contained Chocolate Business Analysis HTML report."
+    )
+    parser.add_argument(
+        "--output",
+        default="chocolate_business_report.html",
+        help="Output HTML path (e.g. docs/chocolate_business_report.html).",
+    )
+    parser.add_argument(
+        "--no-open",
+        action="store_true",
+        help="Do not open the generated HTML in a browser.",
+    )
+    return parser.parse_args()
 
-def main():
-    OUTPUT_FILE.write_text(HTML, encoding="utf-8")
-    abs_path = OUTPUT_FILE.resolve()
+
+def main() -> None:
+    args = parse_args()
+    output_path = Path(args.output)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    output_path.write_text(HTML, encoding="utf-8")
+    abs_path = output_path.resolve()
     print(f"Report written to: {abs_path}")
-    webbrowser.open(abs_path.as_uri())
-    print("Opening in browser...")
+
+    if not args.no_open:
+        webbrowser.open(abs_path.as_uri())
+        print("Opening in browser...")
 
 
 if __name__ == '__main__':
